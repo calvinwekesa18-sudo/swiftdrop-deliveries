@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftDrop Delivery | Fast & Reliable Car & Bike Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --gray: #6b7280;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 120px 5% 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .car-icon { color: var(--primary); }
+        .bike-icon { color: var(--secondary); }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--light);
+            padding: 80px 5%;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        /* Contact Form */
+        .contact {
+            background: var(--light);
+            padding: 80px 5%;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">SwiftDrop</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-button">Get Instant Quote</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Fast & Reliable Delivery Solutions</h1>
+        <p>Same-day delivery services using cars and bikes for packages of all sizes. Serving your city with speed and care.</p>
+        <button class="cta-button">Start Delivery Now</button>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Our Delivery Services</h2>
+            <p>Choose the right vehicle for your delivery needs</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon car-icon">🚗</div>
+                <h3>Car Delivery</h3>
+                <p>Perfect for larger packages, multiple deliveries, and longer distances. Climate-controlled and secure.</p>
+                <ul style="text-align: left; margin-top: 1rem; list-style-position: inside;">
+                    <li>Up to 50kg packages</li>
+                    <li>Multiple stops available</li>
+                    <li>City-wide coverage</li>
+                    <li>Real-time tracking</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon bike-icon">🚲</div>
+                <h3>Bike Delivery</h3>
+                <p>Ideal for quick, eco-friendly deliveries in congested urban areas. Fastest option for small packages.</p>
+                <ul style="text-align: left; margin-top: 1rem; list-style-position: inside;">
+                    <li>Up to 10kg packages</li>
+                    <li>Ultra-fast in city center</li>
+                    <li>Eco-friendly</li>
+                    <li>Traffic-beating speed</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Get your package delivered in 3 simple steps</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Request Delivery</h3>
+                <p>Tell us what you need delivered, pickup and drop-off locations, and preferred vehicle type.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Get Instant Quote</h3>
+                <p>Receive immediate pricing based on distance, package size, and delivery speed.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Track & Deliver</h3>
+                <p>Track your delivery in real-time and receive confirmation when it arrives.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="section-title">
+            <h2>Transparent Pricing</h2>
+            <p>No hidden fees, just reliable service</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Bike Delivery</h3>
+                <div class="price">$5<span style="font-size: 1rem; color: var(--gray);">/delivery*</span></div>
+                <p>Starting price for small packages</p>
+                <ul style="text-align: left; margin: 1.5rem 0; list-style-position: inside;">
+                    <li>Up to 5km distance</li>
+                    <li>Small packages (up to 5kg)</li>
+                    <li>1-2 hour delivery</li>
+                    <li>Real-time tracking</li>
+                </ul>
+                <button class="cta-button">Choose Bike</button>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Car Delivery</h3>
+                <div class="price">$15<span style="font-size: 1rem; color: var(--gray);">/delivery*</span></div>
+                <p>Most popular for businesses</p>
+                <ul style="text-align: left; margin: 1.5rem 0; list-style-position: inside;">
+                    <li>Up to 20km distance</li>
+                    <li>Medium packages (up to 25kg)</li>
+                    <li>2-4 hour delivery</li>
+                    <li>Multiple stops available</li>
+                </ul>
+                <button class="cta-button">Choose Car</button>
+            </div>
+            <div class="pricing-card">
+                <h3>Express Delivery</h3>
+                <div class="price">$25<span style="font-size: 1rem; color: var(--gray);">/delivery*</span></div>
+                <p>Priority same-day service</p>
+                <ul style="text-align: left; margin: 1.5rem 0; list-style-position: inside;">
+                    <li>Any distance within city</li>
+                    <li>Urgent packages</li>
+                    <li>1-2 hour guaranteed</li>
+                    <li>Priority handling</li>
+                </ul>
+                <button class="cta-button">Express Delivery</button>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 1rem; color: var(--gray);">*Final price may vary based on distance and package size</p>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Get in Touch</h2>
+            <p>Ready to send something? Request a delivery now</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p style="margin: 1rem 0;"><strong>📞 Phone:</strong> +1 (555) 123-DELIVER</p>
+                <p style="margin: 1rem 0;"><strong>✉️ Email:</strong> deliveries@swiftdrop.com</p>
+                <p style="margin: 1rem 0;"><strong>🕒 Hours:</strong> 7:00 AM - 10:00 PM Daily</p>
+                <p style="margin: 1rem 0;"><strong>📍 Service Area:</strong> Entire metro area</p>
+            </div>
+            <div class="contact-form">
+                <h3>Request a Delivery</h3>
+                <form id="deliveryForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle">Preferred Vehicle</label>
+                        <select id="vehicle" required>
+                            <option value="">Select vehicle type</option>
+                            <option value="bike">Bike (Small packages)</option>
+                            <option value="car">Car (Medium packages)</option>
+                            <option value="express">Express (Urgent delivery)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="package">Package Description</label>
+                        <textarea id="package" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button" style="width: 100%;">Get Instant Quote</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SwiftDrop Delivery</h3>
+                <p>Your reliable partner for fast and secure delivery services using cars and bikes.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul style="list-style: none;">
+                    <li><a href="#home" style="color: white; text-decoration: none;">Home</a></li>
+                    <li><a href="#services" style="color: white; text-decoration: none;">Services</a></li>
+                    <li><a href="#pricing" style="color: white; text-decoration: none;">Pricing</a></li>
+                    <li><a href="#contact" style="color: white; text-decoration: none;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Service Areas</h3>
+                <p>Downtown • Business District • Residential Areas • Shopping Malls • Office Parks</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 SwiftDrop Delivery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form handling
+        document.getElementById('deliveryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const vehicle = document.getElementById('vehicle').value;
+            
+            alert(`Thank you ${name}! We've received your ${vehicle} delivery request and will contact you shortly with a quote.`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
